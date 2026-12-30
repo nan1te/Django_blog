@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}Блог{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Блог</h2>
+
+    {% if notice %}
+        <div class="alert alert-info">{{ notice }}</div>
+    {% endif %}
+
+    <p>
+        {% if current_author %}
+            Вы вошли как {{ current_author.name }}
+            <a href="/blog/create/" class="btn btn-sm btn-success">Новая статья</a>
+            <a href="/blog/logout/" class="btn btn-sm btn-outline-secondary">Выйти</a>
+        {% else %}
+            <a href="/blog/login/" class="btn btn-sm btn-primary">Войти</a>
+            <a href="/blog/register/" class="btn btn-sm btn-outline-primary">Регистрация</a>
+        {% endif %}
+    </p>
+
+    <ul class="list-group mb-3">
+        {% for article in page_obj %}
+            <li class="list-group-item">
+                <a href="/blog/article/{{ article.id }}/">{{ article.title }}</a><br>
+                <small class="text-muted">
+                    {{ article.author.name }}, {{ article.published|date:"d.m.Y" }}
+                </small>
+            </li>
+        {% empty %}
+            <li class="list-group-item">Статей пока нет.</li>
+        {% endfor %}
+    </ul>
+
+    <p>
+        {% if page_obj.has_previous %}
+            <a href="/blog/?page={{ page_obj.previous_page_number }}">Назад</a>
+        {% endif %}
+        Страница {{ page_obj.number }} из {{ paginator.num_pages }}
+        {% if page_obj.has_next %}
+            <a href="/blog/?page={{ page_obj.next_page_number }}">Вперёд</a>
+        {% endif %}
+    </p>
+</div>
+{% endblock %}

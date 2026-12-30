@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block title %}Вход{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Вход</h2>
+    {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+    {% endif %}
+    <form method="post">
+        {% csrf_token %}
+        <p>Ваше имя: <input type="text" name="name" class="form-control"></p>
+        <button type="submit" class="btn btn-primary">Войти</button>
+    </form>
+    <p class="mt-3">Нет имени? <a href="/blog/register/">Зарегистрироваться</a></p>
+</div>
+{% endblock %}
