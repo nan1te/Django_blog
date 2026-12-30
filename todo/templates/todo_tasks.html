@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Задачи{% endblock %}
+
+{% block content %}
+{# Список задач #}
+<h2>Список задач</h2>
+<p>Сейчас: {% now "d.m.Y H:i" %}</p>
+<p>Количество задач: {{ tasks|length }}</p>
+<ul>
+    {% for task in tasks %}
+        <li>{{ task.title|capfirst }}</li>
+    {% empty %}
+        <li>Нет задач.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

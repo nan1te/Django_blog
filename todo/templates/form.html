@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Форма{% endblock %}
+
+{% block content %}
+<h2>Форма</h2>
+<form method="post">
+    {% csrf_token %}
+    <p>Имя: <input type="text" name="name"></p>
+    <p>Возраст: <input type="number" name="age"></p>
+    <p>Языки программирования:<br>
+        <input type="checkbox" name="languages" value="Python"> Python<br>
+        <input type="checkbox" name="languages" value="JavaScript"> JavaScript<br>
+        <input type="checkbox" name="languages" value="Java"> Java<br>
+        <input type="checkbox" name="languages" value="C++"> C++
+    </p>
+    <button type="submit">Отправить</button>
+</form>
+
+{% if name %}
+    <h3>Вы отправили:</h3>
+    <p>Имя: {{ name }}</p>
+    <p>Возраст: {{ age }}</p>
+    <p>Языки:</p>
+    <ul>
+        {% for lang in languages %}
+            <li>{{ lang }}</li>
+        {% empty %}
+            <li>Ничего не выбрано</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+{% endblock %}

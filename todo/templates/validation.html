@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block title %}Валидация{% endblock %}
+
+{% block content %}
+<h2>Форма с проверкой</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Отправить</button>
+</form>
+
+{% if data %}
+    <h3>Данные прошли проверку:</h3>
+    <p>Имя: {{ data.name }}</p>
+    <p>Email: {{ data.email|default:"не указан" }}</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block title %}Форма Django{% endblock %}
+
+{% block content %}
+<h2>Форма Django</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Отправить</button>
+</form>
+
+{% if data %}
+    <h3>Данные прошли проверку:</h3>
+    <p>Имя: {{ data.name }}</p>
+    <p>Возраст: {{ data.age }}</p>
+    <p>Языки: {{ data.languages|join:", " }}</p>
+{% endif %}
+{% endblock %}

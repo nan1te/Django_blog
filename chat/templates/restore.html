@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}Архив{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Удалённые сообщения</h2>
+    <ul class="list-group mb-3">
+        {% for message in messages %}
+            <li class="list-group-item">
+                {{ message.text }}
+                <form method="post" action="/chat/restore/{{ message.id }}/" class="d-inline">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-sm btn-outline-success">Восстановить</button>
+                </form>
+            </li>
+        {% empty %}
+            <li class="list-group-item">Архив пуст.</li>
+        {% endfor %}
+    </ul>
+    <a href="/chat/" class="btn btn-outline-secondary">Назад в чат</a>
+</div>
+{% endblock %}

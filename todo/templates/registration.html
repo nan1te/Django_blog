@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}Регистрация{% endblock %}
+
+{% block content %}
+<h2>Регистрация</h2>
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Отправить</button>
+</form>
+
+{% if data %}
+    <h3>Данные получены:</h3>
+    <p>Имя: {{ data.name }}</p>
+    <p>Email: {{ data.email }}</p>
+    <p>Дата рождения: {{ data.birth_date|date:"d.m.Y" }}</p>
+    <p>Файл: {{ data.resume.name }} ({{ data.resume.size }} байт)</p>
+{% endif %}
+{% endblock %}
